@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTECH STUDY ABROAD | Your Trusted Study Abroad Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1a73e8;
+            --light-blue: #e8f4ff;
+            --dark-blue: #0d47a1;
+            --accent-blue: #4285f4;
+            --gradient-start: #f8fdff;
+            --gradient-end: #e8f4ff;
+            --text-dark: #333333;
+            --text-light: #5f6368;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --border-color: #e0e0e0;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --footer-bg: #0d2742;
+            --whatsapp-green: #25D366;
+            --success-green: #34A853;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            color: white;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(66, 133, 244, 0.05);
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(26, 115, 232, 0.05);
+            bottom: -150px;
+            left: -150px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+            line-height: 1.2;
+        }
+
+        .hero-text .highlight {
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text .highlight::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(26, 115, 232, 0.15);
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light-gray);
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .country-card {
+            background: white;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .country-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            color: white;
+        }
+
+        .country-flag-img {
+            width: 48px;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            margin-right: 12px;
+            object-fit: cover;
+        }
+
+        .country-flag {
+            font-size: 2.5rem;
+        }
+
+        .country-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .country-services {
+            padding: 25px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .service-item i {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            width: 24px;
+            margin-right: 15px;
+        }
+
+        .universities {
+            padding: 0 25px 25px;
+        }
+
+        .universities h4 {
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .university-list {
+            list-style: none;
+        }
+
+        .university-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .university-list li:last-child {
+            border-bottom: none;
+        }
+
+        .university-list li::before {
+            content: '🏛️';
+            position: absolute;
+            left: 0;
+        }
+
+        <!-- About Section -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>About The Founder</h2>
+            <p>Meet the expert guiding your study abroad journey</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="owner-photo fade-in">
+                <div class="photo-frame">
+                    <img src="https://i.postimg.cc/vZWv69Dh/Gemini-Generated-Image-5hycju5hycju5hyc.png" alt="Mahamud Humayon Sikder - Founder & Lead Consultant" class="owner-image">
+                </div>
+            </div>
+            <div class="owner-info fade-in">
+                <h3>Mahamud Humayon Sikder</h3>
+                <div class="title">Founder & Lead Consultant</div>
+                <p>With extensive experience in international education and a personal journey through multiple countries for higher studies, Mahamud understands the challenges and opportunities that Bangladeshi students face when applying to universities abroad.</p>
+                
+                <div class="education-timeline">
+                    <div class="education-item">
+                        <h4>B.Sc in Electrical & Electronic Engineering</h4>
+                        <p>Comprehensive engineering background with focus on technical applications</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Executive MBA in Management Information System</h4>
+                        <p>Advanced business and management education with technology integration</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>PhD in Engineering (Ongoing)</h4>
+                        <p>Currently pursuing doctoral research in Malaysia, specializing in advanced engineering applications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FFFFFF" opacity="0.2" d="M50,10 C65.5,10 78,22.5 78,38 C78,53.5 65.5,66 50,66 C34.5,66 22,53.5 22,38 C22,22.5 34.5,10 50,10 Z M50,20 C40.5,20 32,28.5 32,38 C32,47.5 40.5,56 50,56 C59.5,56 68,47.5 68,38 C68,28.5 59.5,20 50,20 Z"></path></svg>');
+            background-size: cover;
+        }
+
+        .photo-placeholder i {
+            font-size: 6rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .owner-info h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        /* Decorative photo frame for About section */
+        .owner-photo, .photo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .photo-frame {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 40px rgba(16, 24, 40, 0.12), inset 0 2px 6px rgba(255,255,255,0.12);
+        }
+
+        .photo-frame .owner-image,
+        .photo-placeholder img.owner-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 4px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        @media (max-width: 768px) {
+            .photo-frame { width: 150px; height: 150px; }
+        }
+
+        .owner-info .title {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .education-timeline {
+            margin-top: 30px;
+        }
+
+        .education-item {
+            padding: 20px;
+            border-left: 3px solid var(--primary-blue);
+            margin-bottom: 20px;
+            background-color: var(--light-blue);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .education-item h4 {
+            margin-bottom: 5px;
+            color: var(--dark-blue);
+        }
+
+        .education-item p {
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-gray);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .contact-card p {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .contact-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--dark-blue);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer-logo p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-float i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                gap: 30px;
+                transition: left 0.5s ease;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.9rem;
+            }
+
+            .countries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding-top: 140px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .whatsapp-float i {
+                font-size: 1.6rem;
+            }
+        }
+        /* Application Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 720px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            padding: 28px;
+            position: relative;
+            overflow: auto;
+            max-height: 90vh;
+        }
+
+        .modal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .modal .modal-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+        }
+
+        .modal .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .apply-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .apply-form .full {
+            grid-column: 1 / -1;
+        }
+
+        .apply-form label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-light);
+        }
+
+        .apply-form input[type="text"],
+        .apply-form input[type="number"],
+        .apply-form input[type="email"],
+        .apply-form select, .apply-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        .apply-form textarea { min-height: 80px; resize: vertical; }
+
+        .apply-form .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 8px;
+            grid-column: 1 / -1;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 18px;
+            background: linear-gradient(90deg, #e8fff2, #f0f8ff);
+            border-radius: 8px;
+            color: #0f5132;
+            display: none;
+            margin-top: 12px;
+        }
+
+        .success-message.active { display: block; }
+        /* Mobile optimizations for modal and forms */
+        @media (max-width: 768px) {
+            .modal { max-width: 95%; padding: 18px; }
+            .apply-form { grid-template-columns: 1fr; }
+            .apply-form .actions { justify-content: stretch; gap: 10px; flex-direction: column-reverse; }
+            .apply-form .actions .btn, .apply-form .actions .btn-outline { width: 100%; }
+            .modal .modal-header h3 { font-size: 1.1rem; }
+            .country-header h3 { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .photo-frame { width: 130px; height: 130px; }
+            .hero { padding-top: 120px; }
+            .section-title { margin-bottom: 40px; }
+        }
+
+        /* Prevent background scroll when modal open */
+        body.modal-open { overflow: hidden; }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MTECH STUDY ABROAD</h1>
+                        <p>Your Gateway to Global Education</p>
+                    </div>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="btn open-apply">Apply Now</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Your Trusted Partner for <span class="highlight">Study Abroad Success</span></h1>
+                    <p>MTECH STUDY ABROAD provides expert guidance for Bangladeshi students to achieve their dreams of studying in top universities across the USA, Austria, and Malaysia. We handle everything from applications to visa processing.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn open-apply">Apply Now</a>
+                        <a href="#contact" class="btn btn-outline">Contact Us</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <img src="https://i.postimg.cc/L6j6Bmfs/MTECH-Study-Abroad-Logo-Design.png" alt="Students studying abroad">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services by Country</h2>
+                <p>We provide comprehensive support for students aiming to study in these countries</p>
+            </div>
+            
+            <div class="countries-grid">
+                <!-- USA Card -->
+                <div class="country-card fade-in">
+                    <div class="country-header">
+                        <img src="https://i.postimg.cc/vBN2B1tK/usa.webp" alt="USA flag" class="country-flag-img">
+                        <h3>USA - United States</h3>
+                    </div>
+                    <div class="country-services">
+                        <div class="service-item">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Visa Processing</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-university"></i>
+                            <span>University Application</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Admission Support</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-edit"></i>
+                            <span>SOP Writing</span>
+                        </div>
+                    </div>
+                    <div class="universities">
+                        <h4>Top Universities</h4>
+                        <ul class="university-list">
+                            <li>Harvard University</li>
+                            <li>Massachusetts Institute of Technology (MIT)</li>
+                            <li>Stanford University</li>
+                            <li>University of California, Berkeley</li>
+                            <li>Columbia University</li>
+                             <li>Etc.</li>
+                           
+                </div>
+                </div>
+                <!-- Austria Card -->
+                <div class="country-card fade-in">
+                    <div class="country-header">
+                        <img src="https://i.postimg.cc/1tmZkY9r/austria.png" alt="Austria flag" class="country-flag-img">
+                        <h3>Austria</h3>
+                    </div>
+                    <div class="country-services">
+                        <div class="service-item">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Visa Processing</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-university"></i>
+                            <span>University Application</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Admission Support</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-edit"></i>
+                            <span>SOP Writing</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>ECTS Matching</span>
+                        </div>
+                    </div>
+                    <div class="universities">
+                        <h4>Top Universities</h4>
+                        <ul class="university-list">
+                            <li>TU Wien</li>
+                            <li>University of Vienna</li>
+                            <li>Graz University of Technology</li>
+                            <li>University of Innsbruck</li>
+                            <li>Johannes Kepler University Linz</li>
+                            <li>Etc.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Malaysia Card -->
+                <div class="country-card fade-in">
+                    <div class="country-header">
+                        <img src="https://i.postimg.cc/Hsxkcj1y/malaysia.png" alt="Malaysia flag" class="country-flag-img">
+                        <h3>Malaysia</h3>
+                    </div>
+                    <div class="country-services">
+                        <div class="service-item">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Visa Processing</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-university"></i>
+                            <span>University Application</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Admission Support</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-edit"></i>
+                            <span>SOP Writing</span>
+                        </div>
+                    </div>
+                    <div class="universities">
+                        <h4>Top Universities</h4>
+                        <ul class="university-list">
+                            <li>Multimedia University (MMU)</li>
+                            <li>University of Malaya</li>
+                            <li>Universiti Teknologi Malaysia</li>
+                            <li>Universiti Sains Malaysia</li>
+                            <li>Universiti Putra Malaysia</li>
+                            <li>Etc.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>About The Founder</h2>
+            <p>Meet the expert guiding your study abroad journey</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="owner-photo fade-in">
+                <div class="photo-placeholder">
+                    <img src="https://i.postimg.cc/vZWv69Dh/Gemini-Generated-Image-5hycju5hycju5hyc.png" alt="Mahamud Humayon Sikder - Founder & Lead Consultant" class="owner-image">
+                </div>
+            </div>
+            <div class="owner-info fade-in">
+                <h3>Mahamud Humayon Sikder</h3>
+                <div class="title">Founder & Lead Consultant</div>
+                <p>With extensive experience in international education and a personal journey through multiple countries for higher studies, Mahamud understands the challenges and opportunities that Bangladeshi students face when applying to universities abroad.</p>
+                
+                <div class="education-timeline">
+                    <div class="education-item">
+                        <h4>B.Sc in Electrical & Electronic Engineering</h4>
+                        <p>Comprehensive engineering background with focus on technical applications</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Executive MBA in Management Information System</h4>
+                        <p>Advanced business and management education with technology integration</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>PhD in Engineering (Ongoing)</h4>
+                        <p>Currently pursuing doctoral research in Malaysia, specializing in advanced engineering applications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for your study abroad consultation</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card glass-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Our Address</h3>
+                    <p>Gulbag R/A, Agrabad Access Road</p>
+                    <p>Chattogram, Bangladesh</p>
+                </div>
+                
+                <div class="contact-card glass-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:mtech.studyabroad@yahoo.com">mtech.studyabroad@yahoo.com</a></p>
+                    <p>We respond within 24 hours</p>
+                </div>
+                
+                <div class="contact-card glass-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p><a href="tel:+8801849595985">+880 1849 595985</a></p>
+                    <p>Direct consultation via WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>MTECH STUDY ABROAD</h2>
+                    <p>Your trusted partner for international education since 2020. We are committed to helping Bangladeshi students achieve their global academic dreams.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Business Details</h3>
+                    <p><i class="fas fa-user"></i> Owner: Mahamud Humayon Sikder</p>
+                    <p><i class="fas fa-id-card"></i> TIN: 422501660460</p>
+                    <p><i class="fas fa-id-card"></i> BIN: 004430263-0502</p>
+                    <p><i class="fas fa-phone"></i> +880 1849 595985</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> MTECH STUDY ABROAD. All rights reserved. | Designed for Bangladeshi Students</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/8801849595985" class="whatsapp-float" target="_blank" aria-label="Contact us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Application Modal -->
+    <div class="modal-overlay" id="applyModal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+            <div class="modal-header">
+                <h3 id="applyTitle">Application Form</h3>
+                <button class="close-btn" id="closeApply">✕</button>
+            </div>
+
+            <form id="applyForm" class="apply-form">
+                <div>
+                    <label>Applicant Name</label>
+                    <input type="text" name="name" id="app_name" required>
+                </div>
+
+                <div>
+                    <label>Age</label>
+                    <input type="number" name="age" id="app_age" min="1" required>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <select name="gender" id="app_gender" required>
+                        <option value="">Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Last Educational Qualification</label>
+                    <input type="text" name="qualification" id="app_qualification" required>
+                </div>
+
+                <div>
+                    <label>Passing Year</label>
+                    <input type="number" name="passing_year" id="app_year" min="1900" max="2100" required>
+                </div>
+
+                <div>
+                    <label>Institute Name</label>
+                    <input type="text" name="institute" id="app_institute" required>
+                </div>
+
+                <div>
+                    <label>GPA</label>
+                    <input type="text" name="gpa" id="app_gpa" required>
+                </div>
+
+                <div class="full">
+                    <label>Language Proficiency Test Score or MOI</label>
+                    <input type="text" name="language" id="app_language" required>
+                </div>
+
+                <div>
+                    <label>Destination Country</label>
+                    <select name="destination" id="app_destination" required>
+                        <option value="">Select Country</option>
+                        <option>USA</option>
+                        <option>Austria</option>
+                        <option>Malaysia</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Contact Number</label>
+                    <input type="text" name="contact" id="app_contact" required>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" id="app_email" required>
+                </div>
+
+                <div>
+                    <label>WhatsApp Number</label>
+                    <input type="text" name="whatsapp" id="app_whatsapp" required>
+                </div>
+
+                <div class="full actions">
+                    <button type="button" class="btn btn-outline" id="cancelApply">Cancel</button>
+                    <button type="submit" class="btn">Submit Application</button>
+                </div>
+
+                <div class="full success-message" id="applySuccess">
+                    Your form has been submitted successfully. Our representative will contact you shortly.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <!-- EmailJS SDK (optional) -->
+    <script type="text/javascript" src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+    <script>
+        // Optional: initialize EmailJS if you add your user ID below
+        // Configure email providers here:
+        // To send directly from the client, sign up at https://www.emailjs.com
+        // then set your IDs below. If you don't set these, code will try Formspree (if you provide FORM_ID),
+        // otherwise it falls back to opening the user's mail client (mailto:).
+        const EMAILJS_USER_ID = ''; // e.g. 'user_xxx'
+        const EMAILJS_SERVICE_ID = ''; // e.g. 'service_xxx'
+        const EMAILJS_TEMPLATE_ID = ''; // e.g. 'template_xxx'
+        const FORMSPREE_FORM_ID = ''; // e.g. 'mgebjvkn' (optional)
+
+        try{ if(window.emailjs && EMAILJS_USER_ID){ emailjs.init(EMAILJS_USER_ID); } }catch(e){}
+
+        // Application modal logic
+        const applyModal = document.getElementById('applyModal');
+        const openApplyBtns = document.querySelectorAll('.open-apply');
+        const closeApply = document.getElementById('closeApply');
+        const cancelApply = document.getElementById('cancelApply');
+        const applyForm = document.getElementById('applyForm');
+        const applySuccess = document.getElementById('applySuccess');
+
+        function openModal(){
+            applyModal.classList.add('active');
+            applySuccess.classList.remove('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(){
+            applyModal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        openApplyBtns.forEach(b=> b.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); }));
+        closeApply.addEventListener('click', closeModal);
+        cancelApply.addEventListener('click', closeModal);
+        // close modal when clicking on overlay background
+        applyModal.addEventListener('click', function(e){ if(e.target === applyModal) closeModal(); });
+        // close modal on Escape
+        document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+        // Basic validation and submit
+        applyForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            // Ensure all required fields are filled
+            const required = applyForm.querySelectorAll('[required]');
+            for(const el of required){ if(!el.value || el.value.trim() === ''){ el.focus(); return alert('অনুগ্রহ করে সব ক্ষেত্র পূরণ করুন।'); } }
+
+            const data = {
+                name: document.getElementById('app_name').value.trim(),
+                age: document.getElementById('app_age').value.trim(),
+                gender: document.getElementById('app_gender').value.trim(),
+                qualification: document.getElementById('app_qualification').value.trim(),
+                passing_year: document.getElementById('app_year').value.trim(),
+                institute: document.getElementById('app_institute').value.trim(),
+                gpa: document.getElementById('app_gpa').value.trim(),
+                language: document.getElementById('app_language').value.trim(),
+                destination: document.getElementById('app_destination').value.trim(),
+                contact: document.getElementById('app_contact').value.trim(),
+                email: document.getElementById('app_email').value.trim(),
+                whatsapp: document.getElementById('app_whatsapp').value.trim()
+            };
+
+            // Preferred: EmailJS (client-side SMTP relay). If you set EMAILJS_* constants above, this will send
+            if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && window.emailjs && emailjs.send) {
+                const templateParams = Object.assign({}, data, { to_email: 'mtech.studyabroad@yahoo.com', reply_to: data.email });
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                    .then(() => {
+                        applySuccess.classList.add('active');
+                        setTimeout(closeModal, 2200);
+                        applyForm.reset();
+                    }, (err) => {
+                        // if EmailJS fails, try Formspree (if configured) or mailto fallback
+                        console.error('EmailJS error', err);
+                        if (FORMSPREE_FORM_ID) return sendViaFormspree(FORMSPREE_FORM_ID, data);
+                        sendMailFallback(data);
+                    });
+                return;
+            }
+
+            // Next: try Formspree (you must create a form on formspree.io and set FORMSPREE_FORM_ID)
+            if (FORMSPREE_FORM_ID) {
+                return sendViaFormspree(FORMSPREE_FORM_ID, data);
+            }
+
+            // Last resort: open mail client using mailto (user must click send)
+            sendMailFallback(data);
+        });
+
+        function sendMailFallback(data){
+            const to = 'mtech.studyabroad@yahoo.com';
+            const subject = encodeURIComponent('New Application from ' + data.name);
+            const bodyLines = [
+                `Applicant Name: ${data.name}`,
+                `Age: ${data.age}`,
+                `Gender: ${data.gender}`,
+                `Last Educational Qualification: ${data.qualification}`,
+                `Passing Year: ${data.passing_year}`,
+                `Institute Name: ${data.institute}`,
+                `GPA: ${data.gpa}`,
+                `Language Proficiency / MOI: ${data.language}`,
+                `Destination Country: ${data.destination}`,
+                `Contact Number: ${data.contact}`,
+                `Email: ${data.email}`,
+                `WhatsApp Number: ${data.whatsapp}`
+            ];
+            const body = encodeURIComponent(bodyLines.join('\n'));
+            // Open user's email client with prefilled email
+            window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+            applySuccess.classList.add('active');
+            applyForm.reset();
+            // Also open WhatsApp chat to notify +8801849595985 with the same data
+            sendWhatsApp(data);
+        }
+
+        // Send using Formspree (requires user to set FORMSPREE_FORM_ID above)
+        function sendViaFormspree(formId, data){
+            const endpoint = `https://formspree.io/f/${formId}`;
+            // Formspree expects form-encoded or JSON
+            fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.assign({}, data, { to: 'mtech.studyabroad@yahoo.com' }))
+            }).then(resp => {
+                if (resp.ok) {
+                    applySuccess.classList.add('active');
+                    // notify on WhatsApp as well
+                    sendWhatsApp(data);
+                    setTimeout(closeModal, 2200);
+                    applyForm.reset();
+                } else {
+                    sendMailFallback(data);
+                }
+            }).catch(()=> sendMailFallback(data));
+        }
+
+        // Open WhatsApp chat to the business number with prefilled application text
+        function sendWhatsApp(data){
+            try{
+                const waNumber = '8801849595985';
+                const lines = [
+                    `New Application from ${data.name}`,
+                    `Age: ${data.age}`,
+                    `Gender: ${data.gender}`,
+                    `Qualification: ${data.qualification}`,
+                    `Passing Year: ${data.passing_year}`,
+                    `Institute: ${data.institute}`,
+                    `GPA: ${data.gpa}`,
+                    `Language / MOI: ${data.language}`,
+                    `Destination: ${data.destination}`,
+                    `Contact: ${data.contact}`,
+                    `Email: ${data.email}`,
+                    `Applicant WhatsApp: ${data.whatsapp}`
+                ];
+                const text = encodeURIComponent(lines.join('\n'));
+                const url = `https://wa.me/${waNumber}?text=${text}`;
+                window.open(url, '_blank');
+            }catch(e){ console.error('WhatsApp send failed', e); }
+        }
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for scroll animation
+        document.querySelectorAll('.country-card, .hero-text, .hero-image, .owner-photo, .owner-info, .contact-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
